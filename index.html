@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AD Billing Pro</title>
+<meta name="description" content="Quotations, bills, payments, receipts and work progress. Built by Smart Kanha Tech.">
+<meta name="author" content="Smart Kanha Tech">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AD Billing">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img id="brandLogo" alt="" hidden><b id="brandName">AD Billing Pro</b></div>
+  <div class="topright"><button id="bell" class="bell" type="button" aria-label="Reminders">🔔<span id="bellN"></span></button><button id="syncStatus" class="sync" type="button">Saved on this device</button></div>
+</header>
+<div id="demoBar" class="demobar" hidden>Demo mode: sample data only, nothing is saved to Google Drive. <button id="exitDemoBtn" class="btn sm" type="button">Exit demo</button></div>
+<nav id="nav" class="nav" aria-label="Main"></nav>
+<main id="view"></main>
+<footer class="foot">AD Billing Pro · Built by Smart Kanha Tech</footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+<script src="lib/chart.umd.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="remind.js"></script>
+<script src="core.js"></script>
+<script src="pdf.js"></script>
+<script src="ui1.js"></script>
+<script src="ui2.js"></script>
+</body>
+</html>
