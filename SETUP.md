@@ -107,3 +107,16 @@ Edit or replace files in the GitHub repo. If you change app files, also change `
 - A quotation or bill can be edited at any time; deleting always asks for confirmation.
 
 *AD Billing Pro. Built by Smart Kanha Tech.*
+
+## SKT Sahayak AI (the chat assistant)
+
+Open the **Sahayak** tab, or tap the round robot button at the bottom right.
+
+- Type or speak in English, Hinglish or Hindi, for example: `pending of Rahul`, `received 25k from Priya by UPI`, `income last month`, `new quotation for Mehta 800 sqft structural design at 40`, `convert QUOT-2026-004 to bill`, `write a reminder for Anil in Hinglish`, `check my data`, `gst on 25000`.
+- It works offline and runs fully on the device. No AI server, no cost, nothing is sent anywhere.
+- It never saves, converts, settles or changes anything without asking **Yes / No** first. New quotations and bills are only filled into the form; you press Save.
+- Voice: tap the microphone (EN / हि switches the language). Voice recognition uses the browser's speech service, so it needs internet and works in Chrome, Edge and Safari. Typing always works.
+- Chat history stays on that device only; use **Clear chat** to remove it. It is not kept in demo mode.
+- It understands set phrases and keywords, it is not a free-talking AI. If it misunderstands, rephrase or tap one of the suggestion buttons.
+
+When updating GitHub, upload **all** files again (new ones: `sahayak-nlp.js`, `sahayak-skills.js`, `sahayak-ui.js`).

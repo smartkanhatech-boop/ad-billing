@@ -310,13 +310,18 @@ function editDoc(k, id) {
   B = { ...newBuilder(), editId: r.id, type: r.type, date: r.date, gst: r.gst_rate || '18%', hide: !!r.hide_gst, due: r.due || '', name: r.client_name, phone: r.client_phone || '', addr: r.client_address || '', items: JSON.parse(JSON.stringify(r.items)), schedule: JSON.parse(JSON.stringify(r.schedule || [])), terms: r.terms || DB.settings.terms };
   closeModal(); goto('builder');
 }
-function convertQuote(id) {
-  const q = findRec('quotations', id); if (!q || q.status === 'Converted') return;
-  if (!confirm(`Confirm ${q.id} as a bill for ${q.client_name}? The quotation is kept and marked as converted.`)) return;
+function convertQuoteCore(id) {
+  const q = findRec('quotations', id); if (!q || q.status === 'Converted') return null;
   const date = todayStr();
   const inv = { ...JSON.parse(JSON.stringify(q)), id: nextId('FINAL BILL', date), type: 'FINAL BILL', date, closed: false, quotationId: q.id };
   delete inv.status; delete inv.billId; delete inv.snooze; inv.due = Remind.addDays(date, DB.settings.remind.creditDays); inv.progress = seedProgress(inv.items); touch(inv);
   DB.invoices.push(inv); q.status = 'Converted'; q.billId = inv.id; touch(q); commit();
+  return inv;
+}
+function convertQuote(id) {
+  const q = findRec('quotations', id); if (!q || q.status === 'Converted') return;
+  if (!confirm(`Confirm ${q.id} as a bill for ${q.client_name}? The quotation is kept and marked as converted.`)) return;
+  const inv = convertQuoteCore(id); if (!inv) return;
   toast(`Created ${inv.id}`, 'ok'); goto('bills'); setTimeout(() => billModal(inv.id), 50);
 }
 function deleteDoc(k, id) {
@@ -503,8 +508,8 @@ function onBind(e) {
 }
 
 /* ---------- shell, routing, start-up ---------- */
-const VIEWS = { dashboard: viewDashboard, reminders: viewReminders, builder: viewBuilder, quotes: viewQuotes, bills: viewBills, progress: viewProgress, reports: viewReports, settings: viewSettings };
-const NAV = [['dashboard', '📊', 'Dashboard'], ['builder', '✏️', 'New'], ['quotes', '📝', 'Quotes'], ['bills', '🧾', 'Bills'], ['progress', '🏗️', 'Progress'], ['reports', '📈', 'Reports'], ['settings', '⚙️', 'Settings']];
+const VIEWS = { dashboard: viewDashboard, reminders: viewReminders, builder: viewBuilder, quotes: viewQuotes, bills: viewBills, progress: viewProgress, reports: viewReports, settings: viewSettings, sahayak: viewSahayak };
+const NAV = [['dashboard', '📊', 'Dashboard'], ['builder', '✏️', 'New'], ['quotes', '📝', 'Quotes'], ['bills', '🧾', 'Bills'], ['progress', '🏗️', 'Progress'], ['reports', '📈', 'Reports'], ['sahayak', '🤖', 'Sahayak'], ['settings', '⚙️', 'Settings']];
 const currentView = () => { const v = (location.hash.replace(/^#\/?/, '') || 'dashboard'); return VIEWS[v] ? v : 'dashboard'; };
 
 function renderSync() {
@@ -568,6 +573,7 @@ function render(toTop) {
   renderBrand(); renderSync(); renderBell(); Notifier.publish(false);
   $('#demoBar').hidden = !DB.demo;
   if (toTop) window.scrollTo(0, 0);
+  if (window.onAfterRender) window.onAfterRender(v, toTop);
 }
 window.onDataPulled = () => render(false);
 

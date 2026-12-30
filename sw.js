@@ -2,10 +2,10 @@
    Built by Smart Kanha Tech. Bump CACHE when you change any app file. */
 importScripts('remind.js');
 
-const CACHE = 'adb-shell-v2';
+const CACHE = 'adb-shell-v3';
 const RCACHE = 'adb-remind'; // reminder facts published by the page; kept across updates
 const SHELL = [
-  './', 'index.html', 'styles.css', 'config.js', 'remind.js', 'core.js', 'pdf.js', 'ui1.js', 'ui2.js',
+  './', 'index.html', 'styles.css', 'config.js', 'remind.js', 'core.js', 'pdf.js', 'ui1.js', 'sahayak-nlp.js', 'sahayak-skills.js', 'sahayak-ui.js', 'ui2.js',
   'manifest.webmanifest', 'Logo.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'lib/jspdf.umd.min.js', 'lib/jspdf.plugin.autotable.min.js', 'lib/chart.umd.js', 'lib/xlsx.full.min.js'
 ];
